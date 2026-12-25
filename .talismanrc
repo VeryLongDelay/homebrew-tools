@@ -2,4 +2,10 @@ fileignoreconfig:
   - filename: Casks/*
     checksum: 3447fac8006b11b6e3a630172fe9de7c9962f6c629129346dbec9125c8e46bda
     ignore_detectors: []
+  - filename: .github/**/*
+    checksum: 77904a246bcc9d7bd7397acd326f130c39e46ef8947cd972483698bd10ab9751
+    ignore_detectors: []
+  - filename: scripts/*
+    checksum: 9396f7382b28210c4ac7e6d4feaea610ba65dfa8433174a644eec3e0c544ceab
+    ignore_detectors: []
 version: "1.0"

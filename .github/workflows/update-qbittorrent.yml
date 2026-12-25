@@ -40,7 +40,7 @@ jobs:
               raise SystemExit("Invalid Talisman checksum")
           path = Path(".talismanrc")
           content, count = re.subn(
-              r"(?m)^(    checksum: )[a-f0-9]{64}$",
+              r"(?m)(^  - filename: Casks/\*\n    checksum: )[a-f0-9]{64}$",
               rf"\g<1>{checksum}",
               path.read_text(),
           )
