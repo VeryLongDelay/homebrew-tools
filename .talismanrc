@@ -1,0 +1,5 @@
+fileignoreconfig:
+  - filename: Casks/*
+    checksum: 3447fac8006b11b6e3a630172fe9de7c9962f6c629129346dbec9125c8e46bda
+    ignore_detectors: []
+version: "1.0"
