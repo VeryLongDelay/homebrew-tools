@@ -1,5 +1,6 @@
 __pycache__/
 *.py[codz]
+*.py[cod]
 *$py.class
 
 *.so
@@ -135,7 +136,8 @@ __marimo__/
 __MACOSX/
 .AppleDouble
 .LSOverride
-Icon[]
+Icon[
+]
 
 ._*
 
@@ -154,7 +156,8 @@ Icon[]
 .file
 .disk_label*
 lost+found
-.HFS+ Private Directory Data[]
+.HFS+ Private Directory Data[
+]
 
 .AppleDB
 .AppleDesktop

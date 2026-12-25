@@ -36,8 +36,9 @@ Homebrew disabled its upstream cask because the app fails the macOS Gatekeeper
 check. This tap uses the upstream release checksum. Review the app's provenance
 and macOS security warnings before opening it.
 
-The scheduled qBittorrent workflow checks for stable releases every six hours
-and updates the cask checksum from the macOS disk image. To check or update
+The scheduled qBittorrent workflow checks the upstream macOS download feed every
+six hours. macOS images can arrive after the source release. The updater
+calculates the cask checksum from the downloaded disk image. To check or update
 locally with uv
 
 ```bash
