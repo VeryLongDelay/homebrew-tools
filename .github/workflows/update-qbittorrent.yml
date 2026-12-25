@@ -14,19 +14,45 @@ concurrency:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Test updater
         run: uv run --no-project --python 3.13 python -m unittest discover -s tests
       - name: Update cask
         run: uv run --no-project --python 3.13 scripts/update_qbittorrent.py
+      - name: Refresh Talisman checksum
+        run: |
+          if git diff --quiet -- Casks/qbittorrent.rb; then
+            exit 0
+          fi
+          brew install talisman
+          git add Casks/qbittorrent.rb
+          export TALISMAN_CHECKSUM="$(talisman --checksum='Casks/*' | awk '/checksum:/ {print $2}')"
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          checksum = os.environ["TALISMAN_CHECKSUM"]
+          if not re.fullmatch(r"[a-f0-9]{64}", checksum):
+              raise SystemExit("Invalid Talisman checksum")
+          path = Path(".talismanrc")
+          content, count = re.subn(
+              r"(?m)^(    checksum: )[a-f0-9]{64}$",
+              rf"\g<1>{checksum}",
+              path.read_text(),
+          )
+          if count != 1:
+              raise SystemExit("Expected one Talisman checksum")
+          path.write_text(content)
+          PY
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/qbittorrent.rb
+          git add Casks/qbittorrent.rb .talismanrc
           if git diff --cached --quiet; then
             exit 0
           fi
