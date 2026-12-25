@@ -7,7 +7,7 @@ cask "qbittorrent" do
   desc "Peer-to-peer BitTorrent client"
   homepage "https://www.qbittorrent.org/"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   livecheck do
     url "https://sourceforge.net/projects/qbittorrent/rss?path=/qbittorrent-mac"
